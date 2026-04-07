@@ -105,15 +105,15 @@ Screenshots
 Demo Video
 https://drive.google.com/drive/folders/1ybWbLKHqb0inrOmIUIsFJCLcJNbAHFcS?usp=sharing
 
-Installation Steps
-# Clone the repository
+# Installation Steps
+ Clone the repository
 git clone https://github.com/vvramxcec/build-with-ai-chn-Aztecs.git
 
-# Go to project folder
+ Go to project folder
 cd part-time_job-pool (copy)
 
-# Install dependencies
+ Install dependencies
 npm install
 
-# Run the project
+ Run the project
 npm start
