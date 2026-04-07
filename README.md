@@ -1,4 +1,4 @@
-TaskHorizon.
+## TaskHorizon.
 
 Problem Statement
 The traditional part-time job market is plagued by rigid scheduling and high administrative overhead. Workers with fluctuating availability—such as students or freelancers—struggle to find roles that fit their free hours. Simultaneously, businesses often have short-term, task-specific needs (e.g., a few hours of labor) that do not justify the complexity of formal employment contracts or benefits.
