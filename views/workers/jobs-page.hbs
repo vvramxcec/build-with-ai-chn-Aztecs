@@ -1,0 +1,215 @@
+<div class="relative min-h-[90vh] flex flex-col justify-start overflow-hidden animate-fade-in pt-12 pb-24">
+  <!-- Abstract animated background element -->
+  <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+    <div class="absolute top-[10%] left-[20%] w-[60%] h-[60%] rounded-full bg-brand-dark/50 blur-[120px]"></div>
+    <div class="absolute bottom-[10%] right-[10%] w-[50%] h-[50%] rounded-full bg-brand/20 blur-[100px] animate-pulse"
+      style="animation-duration: 10s;"></div>
+  </div>
+
+  <div class="container mx-auto px-6 lg:px-12 relative z-10 w-full max-w-[1400px]">
+    <!-- Header Text -->
+    <div class="text-center mb-12 delay-100 animate-fade-in pt-12">
+      <h1 class="font-display font-bold text-4xl md:text-6xl text-white mb-4">
+        Available <span class="text-gradient">Opportunities</span>
+      </h1>
+      <p class="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">
+        Explore the latest job offerings matching your profile. Apply with your preferred availability and get hired
+        today.
+      </p>
+    </div>
+
+    <!-- Alert Messages -->
+    <div class="w-full text-center mt-5 mb-10 delay-200 animate-fade-in space-y-4">
+      {{#if mismatchError}}
+      <div
+        class="flex items-center gap-4 bg-red-500/10 border border-red-500/30 p-5 rounded-2xl shadow-[0_0_20px_rgba(239,68,68,0.15)] text-left max-w-3xl mx-auto">
+        <span class="material-icons text-red-400 text-4xl animate-pulse">do_not_disturb_alt</span>
+        <div>
+          <h4 class="text-red-400 font-bold uppercase tracking-widest text-sm mb-1">AI Skill Match Rejected</h4>
+          <p class="text-gray-300">{{mismatchError}}</p>
+        </div>
+      </div>
+      {{/if}}
+
+      {{#if aiInsight}}
+      <div
+        class="flex items-center gap-4 bg-blue-500/10 border border-blue-500/30 p-5 rounded-2xl shadow-[0_0_20px_rgba(59,130,246,0.15)] text-left max-w-3xl mx-auto mb-4">
+        <span class="material-icons text-blue-400 text-4xl animate-pulse">info</span>
+        <div>
+          <h4 class="text-blue-400 font-bold uppercase tracking-widest text-sm mb-1">AI Match Insight</h4>
+          <p class="text-gray-300">{{aiInsight}}</p>
+        </div>
+      </div>
+      {{/if}}
+
+      {{#if succ}}
+      <p
+        class="text-green-400 text-2xl font-bold bg-green-500/10 border border-green-500/30 p-4 rounded-2xl shadow-[0_0_20px_rgba(34,197,94,0.1)]">
+        {{succ}}</p>
+      {{/if}}
+
+      {{#if already}}
+      <p
+        class="text-orange-400 text-2xl font-bold bg-orange-500/10 border border-orange-500/30 p-4 rounded-2xl shadow-[0_0_20px_rgba(249,115,22,0.1)]">
+        Your Already Commited For This Work</p>
+      {{/if}}
+
+      {{#if state}}
+      <p
+        class="text-red-400 text-2xl font-bold bg-red-500/10 border border-red-500/30 p-4 rounded-2xl shadow-[0_0_20px_rgba(239,68,68,0.1)]">
+        {{state}}</p>
+      {{/if}}
+    </div>
+
+    <!-- Jobs Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 delay-300 animate-fade-in">
+      {{#each jobs}}
+      {{#if this.ctaccept}}
+      <div
+        class="glass-card flex flex-col justify-between rounded-3xl p-6 relative overflow-hidden border border-white/10 hover-scale group transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(201,147,232,0.2)] bg-[#15181e]/80 backdrop-blur-md">
+        <div
+          class="absolute -right-12 -top-12 w-32 h-32 bg-brand/10 rounded-full blur-2xl group-hover:bg-brand/20 transition-all duration-500 z-0 pointer-events-none">
+        </div>
+
+        <div class="relative z-10 w-full mb-6">
+          <div class="flex justify-between items-start mb-4">
+            <div
+              class="inline-block px-3 py-1 bg-brand/20 text-brand text-xs font-bold rounded-full border border-brand/30">
+              ₹{{this.salary}} / day
+            </div>
+            <a href="https://www.google.com/maps?q={{this.late}},{{this.long}}" target="_blank"
+              class="px-2 py-1 rounded-full bg-white/5 hover:bg-white/20 transition-colors border border-white/10 text-gray-300 hover:text-white flex items-center shadow-lg"
+              title="View location">
+              <span class="material-icons text-sm">place</span>
+            </a>
+          </div>
+
+          <h3 class="text-2xl font-bold font-display text-white mb-1 group-hover:text-brand transition-colors">
+            {{this.sname}}</h3>
+          <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">Licence: {{this.lno}}</p>
+
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/5 text-gray-400">
+                <span class="material-icons text-sm">schedule</span>
+              </div>
+              <div>
+                <p class="text-xs text-gray-400">Work Hours</p>
+                <p class="text-sm font-medium text-gray-200">{{this.stime}} to {{this.entim}}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div
+                class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/5 text-gray-400">
+                <span class="material-icons text-sm">event</span>
+              </div>
+              <div>
+                <p class="text-xs text-gray-400">Date Range</p>
+                <p class="text-sm font-medium text-gray-200">{{this.sdate}} to {{this.edate}}</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 mt-4 pt-4 border-t border-white/10">
+              <span class="material-icons text-gray-400 text-sm mt-0.5">location_city</span>
+              <p class="text-sm text-gray-300 leading-tight">{{this.address}}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 w-full mt-auto">
+          {{#if isfull}}
+          <div
+            class="w-full text-center py-3 px-4 rounded-xl bg-orange-500/20 text-orange-400 border border-orange-500/30 text-sm font-bold uppercase tracking-wider">
+            Job Requirement Process Done
+          </div>
+          {{else}}
+          <form action="/worker/applayjob?wkid={{this._id}}&userid={{this.userid}}" method="post"
+            id="job_form_{{this._id}}" class="w-full space-y-4 pt-4 border-t border-white/10">
+            <div>
+              <label for="date" class="block text-xs text-gray-400 mb-2 font-medium">Select Your Own Time</label>
+              <select name="date" id="date_{{this._id}}" onchange="dat(this, '{{this._id}}')"
+                class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand/50 transition-colors appearance-none">
+                <option>Choose</option>
+                <option value="no">Any Date</option>
+                <option value="yes">Preferred date</option>
+              </select>
+            </div>
+
+            <div id="selectdate_{{this._id}}" style="display: none;">
+              <label for="preferredDates" class="block text-xs text-gray-400 mb-2 font-medium">Choose Preferred
+                Dates</label>
+              <input type="text" id="preferredDates_{{this._id}}" name="preferredDates" placeholder="Select dates"
+                required
+                class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand/50 transition-colors cursor-pointer mb-4">
+            </div>
+
+            <input type="submit" value="Ready to join" id="submit_button_{{this._id}}" style="display: none;"
+              class="w-full py-3 px-4 rounded-xl bg-brand hover:bg-brand-light text-brand-dark font-bold tracking-wide transition-all hover-scale shadow-[0_0_15px_rgba(201,147,232,0.3)] border border-brand/50 cursor-pointer text-center">
+          </form>
+          {{/if}}
+        </div>
+      </div>
+      <script>
+        function dat(selectElement, id) {
+          var selectedValue = selectElement.value;
+          var selectDateDiv = document.getElementById('selectdate_' + id);
+          var submitButton = document.getElementById('submit_button_' + id);
+          if (selectedValue === "Choose") {
+            submitButton.style.display = "none";
+            selectDateDiv.style.display = "none";
+          } else if (selectedValue === "yes") {
+            submitButton.style.display = "block";
+            selectDateDiv.style.display = "block";
+            var flatpickrId = '#preferredDates_' + id;
+            flatpickr(flatpickrId, {
+              mode: 'multiple',
+              dateFormat: 'Y-m-d',
+              enable: [
+                {
+                  from: '{{this.sdate}}',
+                  to: '{{this.edate}}'
+                }
+              ]
+            });
+          } else {
+            submitButton.style.display = "block";
+            selectDateDiv.style.display = "none";
+            var flatpickrInstance = document.querySelector(flatpickrId);
+            if (flatpickrInstance) {
+              flatpickrInstance._input.value = "";
+            }
+          }
+        }
+      </script>
+      {{/if}}
+      {{/each}}
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<style>
+  .flatpickr-calendar {
+    background: #15181e !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  .flatpickr-day,
+  .flatpickr-weekday,
+  .flatpickr-month {
+    color: #fff !important;
+  }
+
+  .flatpickr-day.selected {
+    background: #C993e8 !important;
+    color: #0f1115 !important;
+    border-color: #C993e8 !important;
+  }
+
+  .flatpickr-day:hover {
+    background: rgba(201, 147, 232, 0.2) !important;
+  }
+</style>

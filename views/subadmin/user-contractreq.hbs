@@ -1,0 +1,116 @@
+<div class="relative min-h-[90vh] flex flex-col justify-start overflow-hidden animate-fade-in pt-24 pb-12">
+    <!-- Abstract animated background element -->
+    <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+        <div class="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-brand-dark/50 blur-[120px]"></div>
+        <div class="absolute bottom-[20%] right-[0%] w-[60%] h-[60%] rounded-full bg-brand/20 blur-[100px] animate-pulse"
+            style="animation-duration: 8s;"></div>
+    </div>
+
+    <div class="container mx-auto px-4 lg:px-8 relative z-10 w-full max-w-[1600px]">
+        <!-- Header Text -->
+        <div class="text-center mb-12 delay-100 animate-fade-in pt-8">
+            <h1 class="font-display font-bold text-4xl md:text-5xl text-white mb-4">
+                User <span class="text-gradient">Contract Requests</span>
+            </h1>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                Review incoming job and worker requests from clients before proceeding with the recruitment.
+            </p>
+        </div>
+
+        {{#if ctr}}
+        <div
+            class="glass-card rounded-3xl overflow-hidden border border-white/5 shadow-[0_15px_40px_rgba(0,0,0,0.5)] delay-200 animate-fade-in relative z-10 w-full overflow-x-auto">
+            <table class="w-full text-left text-sm text-gray-300 min-w-max">
+                <thead
+                    class="bg-white/5 border-b border-white/10 text-[11px] uppercase font-display tracking-widest text-gray-400">
+                    <tr>
+                        <th class="px-5 py-4 font-semibold">No.</th>
+                        <th class="px-5 py-4 font-semibold">Shop / Contractor</th>
+                        <th class="px-5 py-4 font-semibold">Client Details</th>
+                        <th class="px-5 py-4 font-semibold">Requirements</th>
+                        <th class="px-5 py-4 font-semibold">Schedule</th>
+                        <th class="px-5 py-4 font-semibold">Location</th>
+                        <th class="px-5 py-4 font-semibold text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                    {{#each ctr}}
+                    <tr class="hover:bg-white/[0.03] transition-colors group">
+                        <td class="px-5 py-4 font-bold text-brand/80">{{@index}}</td>
+
+                        <td class="px-5 py-4 max-w-[200px]">
+                            <p class="font-bold text-white text-base mb-1 truncate">{{this.sname}}</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Lic: {{this.lno}}</p>
+                            <span
+                                class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gray-500/20 text-gray-300 border border-gray-500/30">
+                                {{this.wktype}}
+                            </span>
+                        </td>
+
+                        <td class="px-5 py-4 min-w-[200px]">
+                            <p class="font-medium text-gray-200 mb-1">{{this.user.name}}</p>
+                            <div class="flex items-center gap-1.5 text-xs text-gray-400 mb-0.5">
+                                <span class="material-icons text-[14px]">email</span> {{this.user.email}}
+                            </div>
+                            <div class="flex items-center gap-1.5 text-xs text-brand/80">
+                                <span class="material-icons text-[14px]">phone</span> {{this.user.ph}}
+                            </div>
+                        </td>
+
+                        <td class="px-5 py-4">
+                            <div class="flex flex-col gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-icons text-[16px] text-gray-400">group</span>
+                                    <p class="text-sm"><span class="font-bold text-white">{{this.empno}}</span> Workers
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="material-icons text-[16px] text-brand">payments</span>
+                                    <p class="text-sm font-bold text-brand/90">{{this.salary}} / Head</p>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-5 py-4 min-w-[220px]">
+                            <div class="flex flex-col gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-icons text-[16px] text-gray-500">calendar_month</span>
+                                    <p class="text-xs text-gray-300">{{this.sdate}} to {{this.edate}}</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="material-icons text-[16px] text-gray-500">schedule</span>
+                                    <p class="text-xs font-medium text-white">{{this.stime}} - {{this.entim}}</p>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-5 py-4">
+                            <p class="text-sm font-medium text-gray-300 max-w-[150px] truncate mb-1"
+                                title="{{this.address}}">{{this.address}}</p>
+                            <p class="text-xs text-gray-500 mb-2">{{this.district}}</p>
+                            <a href="https://www.google.com/maps?q={{this.late}},{{this.long}}" target="_blank"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs font-medium hover:bg-white/10 transition-colors shadow-sm">
+                                <span class="material-icons text-[14px] text-green-400">place</span> Map
+                            </a>
+                        </td>
+
+                        <td class="px-5 py-4 text-center">
+                            <a href="/subadmin/recruitment?jobid={{this._id}}&userid={{this.userid}}"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand/20 hover:bg-brand text-brand hover:text-brand-dark font-bold tracking-wider transition-all border border-brand/30 shadow-[0_0_15px_rgba(201,147,232,0.2)]">
+                                PROCEED
+                            </a>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        {{else}}
+        <div class="flex flex-col items-center justify-center py-32 delay-100 animate-fade-in">
+            <span class="material-icons text-6xl text-gray-600 mb-4 animate-pulse">assignment_turned_in</span>
+            <h2 class="text-3xl font-display font-bold text-gray-400 mb-4">No Contract Requests</h2>
+            <p class="text-gray-500 text-lg">You do not have any pending contracting requests from clients.</p>
+        </div>
+        {{/if}}
+    </div>
+</div>

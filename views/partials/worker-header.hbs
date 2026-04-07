@@ -1,0 +1,76 @@
+<nav
+  class="fixed top-0 w-full z-50 transition-all duration-300 glass-dark py-3 px-6 lg:px-12 flex items-center justify-between">
+  <!-- Logo -->
+  <a href="/worker" class="flex items-center gap-3 group focus:outline-none" style="text-decoration: none;">
+    <div class="h-12 w-12 relative overflow-hidden rounded-xl bg-white/5 p-1 border border-white/10 shadow-lg">
+      <img src="/images/task horizon [black grade].png" alt="Task Horizon"
+        class="object-cover h-full w-full group-hover:scale-110 transition-transform duration-500">
+    </div>
+    <span class="font-display font-bold text-2xl tracking-wide text-white hidden sm:block">Task<span
+        class="text-brand">Horizon</span><span class="text-brand text-2xl">.</span> <span
+        class="text-xs font-light text-gray-400 tracking-widest uppercase ml-1">Worker</span></span>
+  </a>
+
+  <!-- Right Actions -->
+  <div class="flex items-center gap-4 lg:gap-6">
+    <!-- Apply Job Link -->
+    <a href="/worker/applayjob"
+      class="hidden sm:flex items-center gap-2 px-4 py-2 hover:bg-white/5 rounded-full transition-colors text-gray-300 hover:text-white"
+      style="text-decoration: none;">
+      <span class="material-icons text-[20px]">work</span>
+      <span class="font-medium text-sm">Apply Job</span>
+    </a>
+
+    <!-- Notification -->
+    <a href="/worker/notification"
+      class="relative p-2 rounded-full hover:bg-white/10 transition-colors {{#if notview}}shake-icon text-red-500{{else}}text-gray-300 hover:text-brand{{/if}}"
+      style="text-decoration: none;">
+      <span class="material-icons text-2xl">notifications</span>
+      {{#if notview}}
+      <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border border-brand-dark"></span>
+      {{/if}}
+    </a>
+
+    <!-- Account Dropdown -->
+    <div class="relative items-center">
+      <div class="dropdown inline-block relative">
+        <button
+          class="flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors text-sm font-medium text-white shadow-lg focus:outline-none"
+          type="button" id="userMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <span class="material-icons text-brand" style="font-size: 20px;">account_circle</span>
+          <span class="hidden sm:inline">
+            {{#if user}}
+            {{user.name}}
+            {{else}}
+            Account
+            {{/if}}
+          </span>
+          <span class="material-icons text-gray-400" style="font-size: 18px;">expand_more</span>
+        </button>
+        <div
+          class="dropdown-menu absolute right-0 mt-3 w-56 rounded-2xl shadow-2xl glass py-2 z-50 border border-white/10 transform origin-top-right transition-all duration-200"
+          aria-labelledby="userMenuButton">
+          {{#if user}}
+          <a class="block px-5 py-2.5 text-sm font-medium text-gray-300 hover:text-white transition-colors block sm:hidden"
+            href="/worker/applayjob"><i class="material-icons align-middle text-[18px] mr-2">work</i> Apply Job</a>
+          <div class="h-px bg-white/10 my-2 block sm:hidden"></div>
+          <a class="block px-5 py-2.5 text-sm font-medium text-red-400 hover:text-red-300 transition-colors"
+            href="/worker/logout"><i class="fa fa-sign-out w-5 text-center mr-2"></i> Logout</a>
+          {{else}}
+          <a class="block px-5 py-2.5 text-sm font-medium text-gray-300 hover:text-white transition-colors"
+            href="/worker/login"><i class="fa fa-sign-in w-5 text-center mr-2 text-brand"></i> Login</a>
+          <a class="block px-5 py-2.5 text-sm font-medium text-brand hover:text-brand-light transition-colors"
+            href="/worker/signup"><i class="fa fa-user-plus w-5 text-center mr-2"></i> Create Account</a>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  /* Remove conflicting bootstrap nav styles */
+  .navbar {
+    padding: 0 !important;
+  }
+</style>

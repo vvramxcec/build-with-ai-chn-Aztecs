@@ -1,0 +1,71 @@
+<div class="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden animate-fade-in py-24">
+  <!-- Abstract animated background element -->
+  <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+    <div class="absolute top-[20%] left-[20%] w-[50%] h-[50%] rounded-full bg-brand-dark/50 blur-[120px]"></div>
+    <div class="absolute bottom-[20%] right-[20%] w-[40%] h-[40%] rounded-full bg-brand/20 blur-[100px] animate-pulse"
+      style="animation-duration: 8s;"></div>
+  </div>
+
+  <div class="container mx-auto px-4 relative z-10 w-full max-w-[800px]">
+
+    <div
+      class="glass-card rounded-[2.5rem] overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] bg-[#15181e]/80 backdrop-blur-xl p-12 relative text-center">
+      <!-- Decorative glow inside card -->
+      <div class="absolute top-0 right-0 w-64 h-64 bg-brand/10 rounded-full blur-3xl -z-10"></div>
+
+      {{#if info.length}}
+      <div class="mb-10">
+        <div
+          class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-brand/20 border border-brand/30 shadow-[0_0_30px_rgba(201,147,232,0.3)] mb-6">
+          <span class="material-icons text-brand text-4xl">notifications_active</span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-display font-black text-white leading-tight">Your Notifications</h2>
+      </div>
+
+      <div class="flex flex-col gap-4 text-left w-full">
+        {{#each info}}
+        {{#if (eq this.type 'ai')}}
+        <div class="p-6 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-start gap-4">
+          <span class="material-icons text-purple-400 text-3xl mt-1">auto_awesome</span>
+          <div>
+            <h3 class="text-purple-400 font-bold uppercase tracking-widest text-xs mb-2">AI Performance Insight</h3>
+            <p class="text-gray-200 text-sm leading-relaxed">{{this.msg}}</p>
+          </div>
+        </div>
+        {{else}}
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-4">
+          <span class="material-icons text-brand text-3xl">event_available</span>
+          <div>
+            <h3 class="text-brand font-bold uppercase tracking-widest text-xs mb-1">Schedule Alert</h3>
+            <p class="text-white text-lg font-medium">{{this.msg}}</p>
+          </div>
+        </div>
+        {{/if}}
+        {{/each}}
+      </div>
+
+      <div class="mt-8 flex justify-center">
+        <a href="/worker"
+          class="px-8 py-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold tracking-widest uppercase transition-all flex items-center gap-2">
+          <span class="material-icons text-sm">arrow_back</span> Return to Dashboard
+        </a>
+      </div>
+      {{else}}
+      <div
+        class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gray-800/50 border border-white/5 mb-8">
+        <span class="material-icons text-gray-500 text-5xl">notifications_off</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl font-display font-black text-gray-300 leading-tight mb-4">No Notifications</h2>
+      <p class="text-gray-500 font-medium text-lg">You're all caught up! No recent work notifications found.</p>
+
+      <div class="mt-12 flex justify-center">
+        <a href="/worker"
+          class="px-8 py-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-gray-300 font-bold tracking-widest uppercase transition-all flex items-center gap-2">
+          <span class="material-icons text-sm leading-none">home</span> Dashboard
+        </a>
+      </div>
+      {{/if}}
+
+    </div>
+  </div>
+</div>

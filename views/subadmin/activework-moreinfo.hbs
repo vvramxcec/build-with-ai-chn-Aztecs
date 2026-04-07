@@ -1,0 +1,214 @@
+<div class="relative min-h-[90vh] flex flex-col justify-start overflow-hidden animate-fade-in pt-24 pb-12">
+  <!-- Abstract animated background element -->
+  <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+    <div class="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-brand-dark/50 blur-[120px]"></div>
+    <div class="absolute bottom-[20%] right-[0%] w-[60%] h-[60%] rounded-full bg-brand/20 blur-[100px] animate-pulse"
+      style="animation-duration: 8s;"></div>
+  </div>
+
+  <div class="container mx-auto px-4 lg:px-8 relative z-10 w-full max-w-[1500px]">
+
+    <!-- Header Area -->
+    <div class="text-center mb-12 delay-100 animate-fade-in pt-8">
+      {{#if datebetween}}
+      <div class="mb-4">
+        <p class="text-gray-400 font-medium tracking-widest uppercase mb-2">Time Remaining</p>
+        <div id="timer"
+          class="font-display font-black text-6xl md:text-8xl text-white tracking-widest drop-shadow-[0_0_20px_rgba(201,147,232,0.4)]">
+          00:00:00
+        </div>
+      </div>
+      {{/if}}
+
+      {{#if datealreadyend}}
+      <div
+        class="inline-flex items-center gap-4 px-6 py-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-500 mb-8 shadow-lg">
+        <span class="material-icons text-3xl">event_busy</span>
+        <h1 class="text-2xl font-bold uppercase tracking-wider">This Contract Has Expired</h1>
+      </div>
+      {{/if}}
+
+      {{#if datenotreached}}
+      <div
+        class="inline-flex items-center gap-4 px-6 py-4 rounded-2xl bg-orange-500/10 border border-orange-500/30 text-orange-400 mb-8 shadow-lg text-left">
+        <span class="material-icons text-3xl">pending_actions</span>
+        <div>
+          <h1 class="text-xl font-bold uppercase tracking-wider">Work Has Not Started</h1>
+          <p class="text-sm font-medium">Scheduled from <span class="text-white">{{rev.wkinfo.sdate}}</span> to <span
+              class="text-white">{{rev.wkinfo.edate}}</span></p>
+        </div>
+      </div>
+      {{/if}}
+
+      <h2 class="text-3xl font-display font-bold mt-8 text-gradient inline-block border-b border-brand/30 pb-2">Assigned
+        Workers Overview</h2>
+    </div>
+
+    <!-- Data Table -->
+    <div
+      class="glass-card rounded-3xl overflow-hidden border border-white/5 shadow-[0_15px_40px_rgba(0,0,0,0.5)] delay-200 animate-fade-in relative z-10 w-full">
+      <div class="overflow-x-auto w-full">
+        <table class="w-full text-left text-sm text-gray-300">
+          <thead
+            class="bg-white/5 border-b border-white/10 text-xs uppercase font-display tracking-widest text-gray-400">
+            <tr>
+              <th scope="col" class="px-6 py-5 font-semibold">No.</th>
+              <th scope="col" class="px-6 py-5 font-semibold">Worker Info</th>
+              <th scope="col" class="px-6 py-5 font-semibold">Contact</th>
+              <th scope="col" class="px-6 py-5 font-semibold">Location</th>
+              <th scope="col" class="px-6 py-5 font-semibold">Type</th>
+              <th scope="col" class="px-6 py-5 font-semibold">Verification</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            {{#if wrk}}
+            {{#each wrk}}
+            <tr class="hover:bg-white/[0.03] transition-colors group">
+              <td class="px-6 py-4 whitespace-nowrap text-brand/80 font-bold">
+                {{@index}}
+              </td>
+
+              <td class="px-6 py-4 min-w-[200px]">
+                <p class="font-bold text-white text-base mb-0.5 group-hover:text-brand transition-colors">
+                  {{this.wrkerinfo.name}}</p>
+                <p class="text-xs text-gray-500">{{this.wrkerinfo.address}}</p>
+              </td>
+
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="material-icons text-gray-500 text-[16px]">phone</span>
+                  <span>{{this.wrkerinfo.ph}}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-icons text-brand/70 text-[16px]">email</span>
+                  <span class="text-xs">{{this.wrkerinfo.email}}</span>
+                </div>
+              </td>
+
+              <td class="px-6 py-4 min-w-[200px]">
+                <div class="flex items-center gap-4">
+                  <div class="text-sm">
+                    <p class="font-medium text-gray-300">{{this.wrkerinfo.district}}</p>
+                  </div>
+                  <a href="https://www.google.com/maps?q={{this.wrkerinfo.late}},{{this.wrkerinfo.long}}"
+                    target="_blank"
+                    class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white font-medium flex items-center gap-2 transition-colors shadow-lg ml-auto">
+                    <span class="material-icons text-sm text-green-400">my_location</span>
+                    Map
+                  </a>
+                </div>
+              </td>
+
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-bold font-display tracking-wider border {{#if this.wrkerinfo.isskilled}}bg-brand/20 border-brand/30 text-brand{{else}}bg-gray-500/20 border-gray-500/30 text-gray-300{{/if}}">
+                  {{#if this.wrkerinfo.isskilled}}Skilled{{else}}Unskilled{{/if}}
+                </span>
+              </td>
+
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center gap-2 text-gray-400 text-xs">
+                  <span class="material-icons text-[16px] text-brand/50">badge</span>
+                  Aadhar: <span class="font-medium text-gray-300">{{this.wrkerinfo.aadhar}}</span>
+                </div>
+              </td>
+            </tr>
+            {{/each}}
+            {{else}}
+            <tr>
+              <td colspan="6" class="px-6 py-16 text-center">
+                <div class="flex flex-col items-center justify-center">
+                  <span class="material-icons text-6xl text-gray-600 mb-4 animate-pulse">groups</span>
+                  <h3 class="text-xl font-display font-medium text-gray-400">No Workers Found</h3>
+                </div>
+              </td>
+            </tr>
+            {{/if}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+  // Time values from backend
+  const startTimeString = "{{rev.wkinfo.stime}}";
+  const endTimeString = "{{rev.wkinfo.entim}}";
+
+  // Boolean flags parsed safely
+  const time1 = "{{rev.wkinfo.time1}}" === "true";
+  const time2 = "{{rev.wkinfo.time2}}" === "true";
+  const replywk = "{{rev.wkinfo.replywk}}" === "true";
+
+  let redirected = false;
+
+  if (startTimeString && endTimeString) {
+    // Convert time strings
+    const [startHours, startMinutes] = startTimeString.split(":").map(Number);
+    const [endHours, endMinutes] = endTimeString.split(":").map(Number);
+
+    const startDate = new Date();
+    startDate.setHours(startHours, startMinutes, 0, 0);
+
+    const endDate = new Date();
+    endDate.setHours(endHours, endMinutes, 0, 0);
+
+    const timerInterval = setInterval(updateTimer, 1000);
+
+    function updateTimer() {
+      const currentTime = new Date();
+      const timerEl = document.getElementById("timer");
+
+      // IF INSIDE TIME RANGE
+      if (currentTime >= startDate && currentTime <= endDate) {
+
+        const remainingTime = endDate - currentTime;
+
+        const hours = Math.floor(remainingTime / (1000 * 60 * 60));
+        const minutes = Math.floor((remainingTime % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((remainingTime % (1000 * 60)) / 1000);
+
+        if (timerEl) {
+          timerEl.textContent = `${formatTime(hours)}:${formatTime(minutes)}:${formatTime(seconds)}`;
+        }
+
+        // Redirect inside time
+        if (time2 && !redirected) {
+          redirected = true;
+          window.location.href =
+            `http://localhost:3000/subadmin/changetimestate?id={{rev.wkinfo._id}}&uid={{rev.userinfo._id}}`;
+        }
+
+      } else {
+
+        if (timerEl) {
+          timerEl.textContent = "Today's Work Completed";
+        }
+
+        // Redirect after work
+        if (time1 && !redirected) {
+          redirected = true;
+          window.location.href =
+            `http://localhost:3000/subadmin/reversewrker?id={{rev._id}}&timeid={{rev.wkinfo._id}}&uid={{rev.userinfo._id}}`;
+        }
+
+        // Alert redirect
+        if (replywk && !redirected) {
+          redirected = true;
+          setTimeout(() => {
+            window.location.href =
+              `http://localhost:3000/subadmin/workalert?uid={{rev.userinfo._id}}&wkid={{rev.wkinfo._id}}`;
+          }, 2500);
+        }
+
+        clearInterval(timerInterval);
+      }
+    }
+
+    function formatTime(time) {
+      return time < 10 ? `0${time}` : time;
+    }
+  }
+</script>

@@ -1,0 +1,232 @@
+<div class="relative min-h-[90vh] flex flex-col justify-start overflow-hidden animate-fade-in pt-24 pb-12">
+  <!-- Abstract animated background element -->
+  <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+    <div class="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] rounded-full bg-brand-dark/50 blur-[120px]"></div>
+    <div class="absolute top-[30%] -right-[20%] w-[60%] h-[60%] rounded-full bg-brand/20 blur-[100px] animate-pulse"
+      style="animation-duration: 8s;"></div>
+  </div>
+
+  <div class="container mx-auto px-6 lg:px-12 relative z-10">
+    {{#if state}}
+    <div class="text-center mb-16 delay-100 animate-fade-in">
+      <h1 class="font-display font-bold text-4xl md:text-6xl text-white mb-4">
+        <span class="text-gradient">{{wkinfo.sname}}</span>
+      </h1>
+      <p class="text-xl text-gray-300 font-medium tracking-wide mb-2">Employees Needed: <span
+          class="text-white">{{wkinfo.empno}}</span></p>
+      <p class="text-lg text-gray-400 mb-2">Schedule: <span class="text-white">{{wkinfo.sdate}}</span> to <span
+          class="text-white">{{wkinfo.edate}}</span></p>
+      <p class="text-lg text-gray-400 mb-8">Time: <span class="text-brand">{{wkinfo.stime}} - {{wkinfo.entim}}</span>
+      </p>
+
+      <div
+        class="inline-block px-8 py-3 rounded-full bg-white/5 border border-white/10 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
+        <h2 class="text-2xl font-display font-bold text-white tracking-widest uppercase">Your Workers</h2>
+      </div>
+      {{!-- <div class="text-center text-white text-6xl font-bold mt-8 font-display tracking-wider" id="timer">00:00:00
+      </div> --}}
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto delay-200 animate-fade-in">
+      {{#each state}}
+      <div
+        class="glass-card rounded-3xl p-6 flex flex-col items-center relative overflow-hidden border border-white/5 hover-scale group transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(201,147,232,0.3)] bg-[#15181e]/80 backdrop-blur-md">
+        <div
+          class="absolute -right-12 -top-12 w-32 h-32 bg-brand/10 rounded-full blur-2xl group-hover:bg-brand/20 transition-all duration-500 z-0">
+        </div>
+        <img class="w-full h-56 object-cover rounded-2xl mb-6 relative z-10 border border-white/10 shadow-lg"
+          src="/wkaadhar/{{this.wkid}}.jpg" alt="{{this.name}}">
+
+        <div class="w-full relative z-10 text-left">
+          <h3
+            class="text-xl font-bold font-display text-white mb-4 border-b border-white/10 pb-2 group-hover:text-brand transition-colors">
+            {{this.name}}</h3>
+
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="material-icons text-brand/80 text-sm">email</span>
+              <p class="text-sm text-gray-300 truncate" title="{{this.email}}">{{this.email}}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="material-icons text-brand/80 text-sm">phone</span>
+              <p class="text-sm text-gray-300">{{this.ph}}</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-icons text-brand/80 text-sm pt-0.5">location_on</span>
+              <p class="text-sm text-gray-400 leading-tight">{{this.address}} {{this.district}}</p>
+            </div>
+          </div>
+
+          <!-- AI Review UI -->
+          <form method="POST" action="/review-worker"
+            class="ai-review-form mt-6 border-t border-white/10 pt-4 space-y-3 w-full">
+            <input type="hidden" name="workerid" value="{{this._id}}">
+            <input type="hidden" name="wkid" value="{{../wkinfo._id}}">
+
+            <div class="flex gap-2 items-center">
+              <span class="material-icons text-brand text-lg">star_rate</span>
+              <input type="number" name="rating" min="1" max="5" placeholder="Rate 1-5"
+                class="w-20 px-3 py-1.5 bg-black/40 border border-white/5 focus:border-brand rounded-lg text-white font-bold text-sm outline-none transition-colors"
+                required>
+            </div>
+            <textarea name="review" placeholder="Write feedback for AI analysis..." rows="2"
+              class="w-full px-3 py-2 bg-black/40 border border-white/5 focus:border-brand rounded-lg text-gray-300 text-xs outline-none transition-colors resize-none"
+              required></textarea>
+
+            <button type="submit"
+              class="w-full px-3 py-2 bg-brand/20 hover:bg-brand/30 border border-brand/30 text-brand text-[10px] uppercase font-bold tracking-widest rounded-lg transition-all flex items-center justify-center gap-2">
+              <span class="material-icons text-[14px]">auto_awesome</span> Submit to AI
+            </button>
+          </form>
+
+        </div>
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="text-center mt-16 pb-8 delay-300 animate-fade-in">
+      <div
+        class="inline-block p-6 rounded-2xl bg-brand/5 border border-brand/20 max-w-2xl text-center shadow-[0_0_20px_rgba(201,147,232,0.1)]">
+        <div class="flex items-center justify-center gap-3 mb-2">
+          <span class="material-icons text-brand">info</span>
+          <h4 class="font-display font-medium text-white text-lg">Daily Reassignment</h4>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Workers are temporary for each day. The assigned personnel may change depending on availability and system
+          allocation.
+        </p>
+      </div>
+    </div>
+
+    {{else}}
+    <div class="flex flex-col items-center justify-center py-32 delay-100 animate-fade-in">
+      <div class="relative w-48 h-48 flex items-center justify-center mb-8">
+        <div class="absolute inset-0 rounded-full border border-white/5 shadow-[0_0_50px_rgba(255,255,255,0.05)]"></div>
+        <div class="absolute inset-4 rounded-full border border-brand/30 border-t-brand animate-spin"
+          style="animation-duration: 3s;"></div>
+        <span
+          class="material-icons text-7xl text-gray-500 absolute z-10 transition-colors animate-pulse">person_off</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">Nothing Found</h2>
+      <p class="text-gray-400 text-lg text-center max-w-md">We couldn't find any workers assigned to your request yet.
+        Please check back later.</p>
+      <a href="/"
+        class="mt-8 px-8 py-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-white font-medium border border-white/5 hover-scale block">Return
+        Home</a>
+    </div>
+    {{/if}}
+  </div>
+</div>
+
+<!-- Toast Popup -->
+<div id="review-toast"
+  class="fixed top-8 right-8 z-50 transform translate-x-full opacity-0 transition-all duration-300">
+  <div
+    class="bg-green-500/90 backdrop-blur-lg border border-green-500/30 text-white px-6 py-4 rounded-2xl shadow-[0_10px_40px_rgba(34,197,94,0.3)] flex items-center gap-3">
+    <span class="material-icons">check_circle</span>
+    <p class="font-medium tracking-wide">Review submitted to AI!</p>
+  </div>
+</div>
+
+<script>
+  // Example time strings in "HH:mm" format
+  const startTimeString = "08:00";
+  const endTimeString = "12:00";
+  //console.log("{{rev.wkinfo.stime}}")
+  // Split the time strings into hours and minutes
+  const [startHoursString, startMinutesString] = startTimeString.split(":");
+  const [endHoursString, endMinutesString] = endTimeString.split(":");
+
+  // Convert hours and minutes to integers
+  const startHours = parseInt(startHoursString, 10);
+  const startMinutes = parseInt(startMinutesString, 10);
+  const endHours = parseInt(endHoursString, 10);
+  const endMinutes = parseInt(endMinutesString, 10);
+
+  // Create new Date objects for start and end times
+  const startDate = new Date();
+  startDate.setHours(startHours, startMinutes, 0, 0);
+
+  const endDate = new Date();
+  endDate.setHours(endHours, endMinutes, 0, 0);
+
+  // Check if redirection has already occurred today
+
+  // Update the timer every second
+  const timerInterval = setInterval(updateTimer, 1000);
+
+  function updateTimer() {
+    const currentTime = new Date();
+    const timerEl = document.getElementById("timer");
+
+    // Check if current time is within the date range
+    if (currentTime >= startDate && currentTime <= endDate) {
+      const elapsedTime = currentTime - startDate;
+      const hours = Math.floor(elapsedTime / (1000 * 60 * 60));
+      const minutes = Math.floor(
+        (elapsedTime % (1000 * 60 * 60)) / (1000 * 60)
+      );
+      const seconds = Math.floor((elapsedTime % (1000 * 60)) / 1000);
+
+      if (timerEl) {
+        timerEl.textContent = `${formatTime(
+          hours
+        )}:${formatTime(minutes)}:${formatTime(seconds)}`;
+      }
+    } else {
+      // Stop the timer if it's outside the specified date range
+      clearInterval(timerInterval);
+      if (timerEl) {
+        timerEl.textContent = "Today's Work Completed";
+      }
+
+      // Clear the interval to prevent further calls to updateTimer
+      clearInterval(timerInterval);
+    }
+  }
+
+  function formatTime(time) {
+    return time < 10 ? `0${time}` : time;
+  }
+
+  // Intercept AI Review Forms
+  document.querySelectorAll('.ai-review-form').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `<span class="material-icons animate-spin text-[14px]">refresh</span> Processing...`;
+      btn.disabled = true;
+
+      try {
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        const res = await fetch('/review-worker', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+
+        if (result.success) {
+          form.reset();
+          const toast = document.getElementById('review-toast');
+          toast.classList.remove('translate-x-full', 'opacity-0');
+          setTimeout(() => toast.classList.add('translate-x-full', 'opacity-0'), 3000);
+        } else {
+          alert('Failed to submit review: ' + (result.message || 'Unknown error'));
+        }
+      } catch (err) {
+        alert('Exception: ' + err);
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    });
+  });
+</script>
+{{!--
+<h1>{{rev.wkinfo._id}}'''''''{{rev.userinfo._id}}</h1>
+<h1>id={{rev._id}}timeid={{rev.wkinfo._id}}</h1> --}}

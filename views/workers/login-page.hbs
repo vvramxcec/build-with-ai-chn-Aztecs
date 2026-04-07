@@ -1,0 +1,298 @@
+<div class="min-h-screen bg-[#0f1115] font-sans text-gray-100 flex flex-col md:flex-row overflow-hidden relative selection:bg-brand selection:text-white"
+    style="margin: -1.5rem;">
+
+    <!-- Left Sidebar Panel (Brand/Info) -->
+    <div
+        class="relative w-full md:w-[45%] lg:w-[40%] flex-shrink-0 bg-[#0f1115] border-r border-white/5 flex flex-col justify-between p-8 lg:p-12 z-20 shadow-[20px_0_50px_rgba(0,0,0,0.5)] order-2 md:order-1 hidden md:flex">
+
+        <!-- Abstract Background in Sidebar -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+            <div class="absolute -top-[20%] -left-[20%] w-[80%] h-[60%] rounded-full bg-brand/20 blur-[120px]"></div>
+            <div class="absolute bottom-[10%] -right-[30%] w-[70%] h-[70%] rounded-full bg-blue-500/10 blur-[100px]">
+            </div>
+        </div>
+
+        <div class="relative z-10">
+            <h1 class="text-3xl font-display font-black tracking-tighter text-white mb-2 flex items-center gap-3">
+                <span
+                    class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-brand-light flex items-center justify-center text-white pb-0.5">J</span>
+                JOB POOL
+            </h1>
+            <div class="h-px w-16 bg-brand/50 mt-6 mb-12"></div>
+
+            <h2 class="text-4xl lg:text-5xl font-display font-bold text-white leading-[1.1] mb-6">
+                Empowering<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-blue-400">Your Hustle.</span>
+            </h2>
+            <p class="text-gray-400 text-lg font-light leading-relaxed max-w-sm">
+                Connect with premium job opportunities in your area. Set your own time, utilize your skills, and get
+                paid securely.
+            </p>
+        </div>
+
+        <div class="relative z-10 glass-card p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm">
+            <div class="flex items-start gap-4">
+                <span class="material-icons text-brand text-3xl mt-1">query_stats</span>
+                <div>
+                    <h3 class="text-white font-bold mb-1">Thousands of Active Works</h3>
+                    <p class="text-gray-400 text-sm">Join our network of skilled professionals handling premium
+                        contracts daily.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Panel (Forms) -->
+    <div
+        class="w-full md:w-[55%] lg:w-[60%] flex items-center justify-center p-6 sm:p-12 relative overflow-y-auto order-1 md:order-2 h-screen">
+
+        <!-- Animated background for right panel -->
+        <div class="fixed inset-0 md:absolute md:inset-0 pointer-events-none z-0 opacity-30 md:opacity-100">
+            <div class="absolute top-[20%] right-[20%] w-[40%] h-[40%] rounded-full bg-brand/10 blur-[100px] animate-pulse"
+                style="animation-duration: 8s;"></div>
+        </div>
+
+        <!-- Container for Forms to restrict max width -->
+        <div class="w-full max-w-[550px] relative z-10 pb-20 md:pb-0">
+
+            <!-- ################# SIGNUP FORM ################# -->
+            <form action="/worker/signup" method="post" enctype="multipart/form-data" id="usersignupform"
+                class="space-y-4 animate-fade-in pb-12" style="display: none;">
+
+                <div class="mb-8">
+                    <h1 class="font-display font-bold text-4xl text-white mb-2">Create Account</h1>
+                    <p class="text-gray-400 font-medium tracking-wide">Enter your details to become a worker</p>
+                </div>
+
+                {{#if emailexist}}
+                <div
+                    class="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-sm font-semibold flex items-center gap-3">
+                    <span class="material-icons text-[18px]">error</span> {{emailexist}}
+                </div>
+                {{/if}}
+
+                {{#if aadharexist}}
+                <div
+                    class="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-sm font-semibold flex items-center gap-3">
+                    <span class="material-icons text-[18px]">error</span> {{aadharexist}}
+                </div>
+                {{/if}}
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] text-brand font-bold mb-1.5 tracking-wider uppercase">Full
+                            Name</label>
+                        <input name="name" type="text"
+                            class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand/50 transition-all font-medium"
+                            placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-brand font-bold mb-1.5 tracking-wider uppercase">Email
+                            Address</label>
+                        <input name="email" type="email"
+                            class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand/50 transition-all font-medium"
+                            placeholder="mail@example.com">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-brand font-bold mb-1.5 tracking-wider uppercase">Phone
+                        Number</label>
+                    <input name="ph" type="number" id="ph"
+                        class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand/50 transition-all font-medium"
+                        placeholder="+91 XXXXX XXXXX" onchange="otpss()">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] text-brand font-bold mb-1.5 tracking-wider uppercase">Aadhar
+                            Number</label>
+                        <input name="aadhar" type="number"
+                            class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand/50 transition-all font-medium"
+                            placeholder="XXXX XXXX XXXX">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-brand font-bold mb-1.5 tracking-wider uppercase">Aadhar Doc
+                            Image</label>
+                        <div
+                            class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl px-2 py-1.5 text-white focus-within:border-brand/50 transition-all flex items-center h-[52px]">
+                            <input name="image" type="file"
+                                class="w-full text-[10px] text-brand file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 transition-all cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-brand font-bold mb-1.5 tracking-wider uppercase">Full
+                        Address</label>
+                    <input name="address" type="text"
+                        class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand/50 transition-all font-medium"
+                        placeholder="123 Example Street, City 600XXX">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-brand font-bold mb-1.5 tracking-wider uppercase">Professional
+                        Skills / Trade</label>
+                    <input name="skills" type="text"
+                        class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand/50 transition-all font-medium"
+                        placeholder="E.g. Plumber, Electrician, Painter, Cook" required>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label
+                            class="block text-[11px] text-brand font-bold mb-1.5 tracking-wider uppercase">District</label>
+                        <div class="relative w-full">
+                            <select id="district" name="district"
+                                class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand/50 transition-all appearance-none font-medium h-[52px]">
+                                <option value="alappuzha" class="bg-brand-dark">Alappuzha</option>
+                                <option value="ernakulam" class="bg-brand-dark">Ernakulam</option>
+                                <option value="idukki" class="bg-brand-dark">Idukki</option>
+                                <option value="kannur" class="bg-brand-dark">Kannur</option>
+                                <option value="kasaragod" class="bg-brand-dark">Kasaragod</option>
+                                <option value="kollam" class="bg-brand-dark">Kollam</option>
+                                <option value="kottayam" class="bg-brand-dark">Kottayam</option>
+                                <option value="kozhikode" class="bg-brand-dark">Kozhikode</option>
+                                <option value="malappuram" class="bg-brand-dark">Malappuram</option>
+                                <option value="palakkad" class="bg-brand-dark">Palakkad</option>
+                                <option value="pathanamthitta" class="bg-brand-dark">Pathanamthitta</option>
+                                <option value="thiruvananthapuram" class="bg-brand-dark">Thiruvananthapuram</option>
+                                <option value="thrissur" class="bg-brand-dark">Thrissur</option>
+                                <option value="wayanad" class="bg-brand-dark">Wayanad</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-brand font-bold mb-1.5 tracking-wider uppercase">Current
+                            Location</label>
+                        <button type="button" name="location" id="location" onclick="getUserLocation()"
+                            class="w-full bg-brand/10 hover:bg-brand/20 border border-brand/20 rounded-xl px-4 py-3.5 text-brand font-bold text-[11px] tracking-widest uppercase transition-all flex items-center justify-center gap-2 h-[52px]">
+                            <span class="material-icons text-[16px]">gps_fixed</span> Fetch GPS
+                        </button>
+                        <input name="late" type="text" style="display: none;" id="late">
+                        <input name="long" type="text" style="display: none;" id="long">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-brand font-bold mb-1.5 tracking-wider uppercase">Choose
+                        Password</label>
+                    <input name="password" type="password"
+                        class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand/50 transition-all font-medium"
+                        placeholder="••••••••">
+                </div>
+
+                <button type="submit"
+                    class="w-full py-4 px-4 rounded-xl bg-brand hover:bg-brand-light text-brand-dark font-black tracking-widest uppercase transition-all hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(201,147,232,0.3)] mt-6">
+                    Register Account
+                </button>
+
+                <div class="text-center pt-6 mt-4">
+                    <p class="text-gray-500 font-medium">Already have an account?
+                        <button type="button" onclick="login()"
+                            class="text-white hover:text-brand font-bold ml-1 transition-colors border-b border-brand/30 hover:border-brand pb-0.5 outline-none">Sign
+                            In</button>
+                    </p>
+                </div>
+            </form>
+
+            <!-- ################# LOGIN FORM ################# -->
+            <form action="/worker/login" method="post" enctype="multipart/form-data" id="login"
+                class="space-y-6 animate-fade-in">
+
+                <div class="mb-10 text-center md:text-left">
+                    <div
+                        class="inline-block px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] text-brand font-bold uppercase tracking-widest mb-4">
+                        Worker Portal</div>
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl text-white mb-3">Welcome Back</h1>
+                    <p class="text-gray-400 font-medium tracking-wide">Enter your credentials to access your dashboard
+                    </p>
+                </div>
+
+                {{#if errorlogin}}
+                <div
+                    class="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-500 text-sm font-semibold flex items-center gap-3 shadow-lg">
+                    <span class="material-icons text-[20px]">error_outline</span> {{errorlogin}}
+                </div>
+                {{/if}}
+
+                <div class="space-y-1.5">
+                    <label class="block text-[11px] text-brand font-bold mb-1 tracking-wider uppercase">Email
+                        address</label>
+                    <div class="relative">
+                        <span
+                            class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-[20px]">email</span>
+                        <input name="email" type="email"
+                            class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl pl-12 pr-4 py-4 text-white focus:outline-none focus:border-brand/50 transition-all font-medium text-lg"
+                            placeholder="worker@example.com">
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-[11px] text-brand font-bold mb-1 tracking-wider uppercase">Password</label>
+                    <div class="relative">
+                        <span
+                            class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-[20px]">lock</span>
+                        <input name="password" type="password"
+                            class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl pl-12 pr-4 py-4 text-white focus:outline-none focus:border-brand/50 transition-all font-medium text-lg"
+                            placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="flex justify-end items-center mt-2">
+                    <a href="#" class="text-xs font-semibold text-gray-500 hover:text-white transition-colors">Forgot
+                        password?</a>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-4 px-4 rounded-xl bg-gradient-to-r from-brand to-brand-light hover:to-white text-brand-dark font-black tracking-widest uppercase transition-all hover:-translate-y-1 shadow-[0_10px_30px_rgba(201,147,232,0.2)] hover:shadow-[0_15px_40px_rgba(201,147,232,0.4)] mt-6 text-lg">
+                    Secure Login
+                </button>
+
+                <div class="text-center md:text-left pt-6 mt-4">
+                    <p class="text-gray-500 font-medium">New to Job Pool?
+                        <button type="button" onclick="signup()"
+                            class="text-white hover:text-brand font-bold ml-1 transition-colors border-b border-brand/30 hover:border-brand pb-0.5 outline-none">Create
+                            an Account</button>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script>
+    function login() {
+        $("#usersignupform").hide();
+        $("#login").fadeIn(600);
+    }
+    function signup() {
+        $("#login").hide();
+        $("#usersignupform").fadeIn(600);
+    }
+    function getUserLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition);
+        } else {
+            alert("Geolocation is not supported by this browser.");
+        }
+    }
+    function showPosition(position) {
+        console.log("Location fetched successfully");
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+        document.getElementById("late").value = "" + latitude;
+        document.getElementById("long").value = "" + longitude;
+
+        // Provide user feedback
+        const btn = document.getElementById("location");
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<span class="material-icons text-[14px]">check_circle</span> Captured!`;
+        btn.classList.add('bg-green-500/20', 'text-green-400', 'border-green-500/30');
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.classList.remove('bg-green-500/20', 'text-green-400', 'border-green-500/30');
+        }, 2500);
+    }
+</script>

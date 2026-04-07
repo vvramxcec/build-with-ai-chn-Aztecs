@@ -1,0 +1,175 @@
+<div class="relative min-h-[90vh] flex flex-col justify-center overflow-hidden animate-fade-in">
+
+    <!-- Abstract animated background element -->
+    <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+        <div class="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] rounded-full bg-brand-dark/50 blur-[120px]"></div>
+        <div class="absolute top-[30%] -right-[20%] w-[60%] h-[60%] rounded-full bg-brand/20 blur-[100px] animate-pulse"
+            style="animation-duration: 8s;"></div>
+    </div>
+
+    <div class="container mx-auto px-6 lg:px-12 pt-32 pb-20 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+            <!-- Hero Text -->
+            <div class="flex flex-col gap-8 order-2 lg:order-1 delay-100 animate-fade-in">
+                <h1 class="font-display font-bold text-5xl md:text-7xl leading-tight text-white mb-2">
+                    Find The Best<br>
+                    <span class="text-gradient">Part-Time Workers</span><br>
+                    For Your Needs.
+                </h1>
+                <p class="text-gray-400 text-lg md:text-xl font-light max-w-xl leading-relaxed">
+                    We provide both skilled and unskilled workers. Provide your details, complete simple verification,
+                    and we will assign the exact number of employees you need instantly.
+                </p>
+
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#services"
+                        class="px-8 py-4 rounded-full bg-brand hover:bg-brand-light text-brand-dark font-semibold transition-all hover-scale shadow-[0_0_20px_rgba(201,147,232,0.4)]"
+                        style="text-decoration: none;">Explore Services</a>
+                    <a href="/about"
+                        class="px-8 py-4 rounded-full glass hover:bg-white/10 transition-colors text-white font-medium hover-scale"
+                        style="text-decoration: none;">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Hero Visuals -->
+            <div
+                class="order-1 lg:order-2 flex justify-center lg:justify-end delay-200 animate-fade-in relative hidden md:block">
+                <div class="relative w-full max-w-lg aspect-square">
+                    <div
+                        class="absolute inset-0 rounded-full border border-white/5 shadow-[0_0_100px_rgba(255,255,255,0.02)]">
+                    </div>
+                    <div
+                        class="absolute inset-8 rounded-full border border-brand/20 animate-[spin_60s_linear_infinite]">
+                    </div>
+                    <!-- Premium overlay card -->
+                    <div
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4/5 h-4/5 glass-card rounded-3xl p-8 flex flex-col justify-between hover-scale">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="material-icons text-brand text-5xl">work_outline</span>
+                            <span
+                                class="px-4 py-1.5 rounded-full bg-brand/20 text-brand text-xs font-bold font-display tracking-widest uppercase border border-brand/30">Edition
+                                2024</span>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-display font-medium text-white mb-3">Flexible Hiring</p>
+                            <p class="text-md text-gray-400 leading-relaxed">Join thousands of businesses recruiting
+                                directly via Task Horizon's seamless matching system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Services Grid -->
+<div id="services" class="container mx-auto px-6 lg:px-12 py-24 relative z-10 pt-16">
+    <div class="text-center mb-16 delay-300 animate-fade-in">
+        <h2 class="text-3xl md:text-5xl font-display font-bold mb-4 text-white">Our Services</h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto">Discover a diverse pool of talents available on demand for
+            various industries.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+        <!-- Super Market Card -->
+        <a href="/reqcontract?wktype=sm" class="block group delay-100 animate-fade-in hover-scale"
+            style="text-decoration: none;">
+            <div
+                class="h-full glass-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden border border-white/5">
+                <div
+                    class="absolute -right-12 -top-12 w-40 h-40 bg-brand/10 rounded-full blur-2xl group-hover:bg-brand/20 transition-all duration-500">
+                </div>
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-16">
+                        <span
+                            class="text-6xl font-display font-black text-white/5 group-hover:text-white/10 transition-colors">01</span>
+                        <span
+                            class="material-icons text-brand text-5xl drop-shadow-[0_0_15px_rgba(201,147,232,0.4)]">shopping_cart</span>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-2xl font-bold font-display mb-3 group-hover:text-brand transition-colors text-white">
+                            Super Market</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Retail helpers, checkout operators, and general
+                            assistants matching your traffic needs.</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Home Nurse Card -->
+        <a href="/deverr" class="block group delay-200 animate-fade-in hover-scale cursor-pointer"
+            style="text-decoration: none;">
+            <div
+                class="h-full glass-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden border border-white/5">
+                <div
+                    class="absolute -right-12 -top-12 w-40 h-40 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all duration-500">
+                </div>
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-16">
+                        <span
+                            class="text-6xl font-display font-black text-white/5 group-hover:text-white/10 transition-colors">02</span>
+                        <span
+                            class="material-icons text-blue-400 text-5xl drop-shadow-[0_0_15px_rgba(96,165,250,0.4)]">medical_services</span>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-2xl font-bold font-display mb-3 group-hover:text-blue-400 transition-colors text-white">
+                            Home Nurse</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Experienced caretakers and nurses available for
+                            short or long term assignments.</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Catering Boys Card -->
+        <a href="/deverr" class="block group delay-300 animate-fade-in hover-scale" style="text-decoration: none;">
+            <div
+                class="h-full glass-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden border border-white/5">
+                <div
+                    class="absolute -right-12 -top-12 w-40 h-40 bg-orange-500/10 rounded-full blur-2xl group-hover:bg-orange-500/20 transition-all duration-500">
+                </div>
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-16">
+                        <span
+                            class="text-6xl font-display font-black text-white/5 group-hover:text-white/10 transition-colors">03</span>
+                        <span
+                            class="material-icons text-orange-400 text-5xl drop-shadow-[0_0_15px_rgba(251,146,60,0.4)]">restaurant</span>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-2xl font-bold font-display mb-3 group-hover:text-orange-400 transition-colors text-white">
+                            Catering Staff</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Efficient event servers and catering assistants
+                            for clean and quick service.</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="mt-20 border-t border-white/10 glass-dark">
+    <div class="container mx-auto px-6 lg:px-12 py-12">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex gap-8">
+                <a href="#" class="text-gray-500 hover:text-white transition-colors hover-scale"><i
+                        class="fa fa-facebook text-2xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors hover-scale"><i
+                        class="fa fa-instagram text-2xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors hover-scale"><i
+                        class="fa fa-youtube text-2xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors hover-scale"><i
+                        class="fa fa-twitter text-2xl"></i></a>
+            </div>
+            <p class="text-gray-500 text-sm text-center md:text-right font-medium">
+                CONSTRUCTIVEEDGE Copyright &copy; 2024 <br class="md:hidden"> All rights reserved
+            </p>
+        </div>
+    </div>
+</footer>

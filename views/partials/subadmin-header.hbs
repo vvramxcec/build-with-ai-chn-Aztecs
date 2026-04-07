@@ -1,0 +1,85 @@
+<nav
+  class="fixed top-0 w-full z-50 transition-all duration-300 glass-dark py-3 px-6 lg:px-12 flex items-center justify-between">
+  <!-- Logo -->
+  <a href="/subadmin" class="flex items-center gap-3 group focus:outline-none" style="text-decoration: none;">
+    <div class="h-12 w-12 relative overflow-hidden rounded-xl bg-white/5 p-1 border border-white/10 shadow-lg">
+      <img src="/images/task horizon [black grade].png" alt="Task Horizon"
+        class="object-cover h-full w-full group-hover:scale-110 transition-transform duration-500">
+    </div>
+    <span class="font-display font-bold text-2xl tracking-wide text-white hidden sm:block">Task<span
+        class="text-brand">Horizon</span></span>
+  </a>
+
+  <!-- Desktop Nav Links -->
+  <ul class="hidden md:flex items-center gap-8 m-0 p-0 absolute left-1/2 -translate-x-1/2">
+    <li>
+      <a href="/subadmin/acceptworkers"
+        class="text-sm font-medium text-gray-300 hover:text-white hover:text-brand transition-colors"
+        style="text-decoration: none;">Workers</a>
+    </li>
+    <li>
+      <a href="/subadmin/acceptcontractrequest"
+        class="text-sm font-medium text-gray-300 hover:text-white hover:text-brand transition-colors"
+        style="text-decoration: none;">Contract</a>
+    </li>
+    <li>
+      <a href="/subadmin/activeworks"
+        class="text-sm font-medium text-gray-300 hover:text-white hover:text-brand transition-colors"
+        style="text-decoration: none;">Current Works</a>
+    </li>
+  </ul>
+
+  <!-- Right Actions -->
+  <div class="flex items-center gap-4 lg:gap-6">
+    <!-- Mobile Menu Button (Optional, links exist in dropdown if we want to combine them, or just rely on generic account for mobile right now) -->
+
+    <!-- Account Dropdown -->
+    <div class="relative items-center">
+      <div class="dropdown inline-block relative">
+        <button
+          class="flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors text-sm font-medium text-white shadow-lg focus:outline-none"
+          type="button" id="subadminMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <span class="material-icons text-brand" style="font-size: 20px;">admin_panel_settings</span>
+          <span class="hidden sm:inline">
+            {{#if user}}
+            Sub Admin
+            {{else}}
+            Account
+            {{/if}}
+          </span>
+          <span class="material-icons text-gray-400" style="font-size: 18px;">expand_more</span>
+        </button>
+        <div
+          class="dropdown-menu absolute right-0 mt-3 w-56 rounded-2xl shadow-2xl glass py-2 z-50 border border-white/10 transform origin-top-right transition-all duration-200"
+          aria-labelledby="subadminMenuButton">
+
+          <!-- Mobile Specific Nav links inside Dropdown -->
+          <div class="block md:hidden">
+            <a class="block px-5 py-2.5 text-sm font-medium text-gray-300 hover:text-white transition-colors"
+              href="/subadmin/acceptworkers">Workers</a>
+            <a class="block px-5 py-2.5 text-sm font-medium text-gray-300 hover:text-white transition-colors"
+              href="/subadmin/acceptcontractrequest">Contract</a>
+            <a class="block px-5 py-2.5 text-sm font-medium text-gray-300 hover:text-white transition-colors"
+              href="/subadmin/activeworks">Current Works</a>
+            <div class="h-px bg-white/10 my-2"></div>
+          </div>
+
+          {{#if user}}
+          <a class="block px-5 py-2.5 text-sm font-medium text-red-400 hover:text-red-300 transition-colors"
+            href="/subadmin/logout"><i class="fa fa-sign-out w-5 text-center mr-2"></i> Logout</a>
+          {{else}}
+          <a class="block px-5 py-2.5 text-sm font-medium text-gray-300 hover:text-white transition-colors"
+            href="/subadmin/login"><i class="fa fa-sign-in w-5 text-center mr-2 text-brand"></i> Login</a>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  /* Remove conflicting bootstrap nav styles */
+  .navbar {
+    padding: 0 !important;
+  }
+</style>

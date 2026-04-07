@@ -1,0 +1,186 @@
+<div
+    class="min-h-[100vh] flex items-center justify-center p-6 bg-[url('/images/right.png')] sm:bg-none bg-cover bg-center bg-fixed relative">
+    <!-- Dark overlay to ensure contrast and premium feel -->
+    <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm z-0"></div>
+
+    <div
+        class="relative z-10 w-full max-w-lg glass-card rounded-3xl p-8 shadow-2xl animate-fade-in mt-16 border border-white/5">
+
+        <!-- Sign Up Form (Hidden initially) -->
+        <form action="/signup" method="post" enctype="multipart/form-data" id="usersignupform"
+            class="hidden flex flex-col gap-4">
+            <div class="text-center mb-4">
+                <h1 class="text-3xl font-display font-bold text-white mb-2">Create Account</h1>
+                <p class="text-gray-400 text-sm">Join Task Horizon today.</p>
+            </div>
+
+            {{#if emailexist}}<div class="p-3 bg-red-500/20 border border-red-500/50 rounded-xl text-red-200 text-sm">
+                {{emailexist}}</div>{{/if}}
+            {{#if aadharexist}}<div class="p-3 bg-red-500/20 border border-red-500/50 rounded-xl text-red-200 text-sm">
+                {{aadharexist}}</div>{{/if}}
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Full Name</label>
+                    <input name="name" type="text" placeholder="John Doe"
+                        class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                        required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
+                    <input name="email" type="email" placeholder="john@example.com"
+                        class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                        required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Phone Number</label>
+                    <input name="ph" type="number" id="ph" placeholder="91XXXXXXXXXX"
+                        class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                        required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Aadhar Number</label>
+                        <input name="aadhar" type="number" placeholder="1234..."
+                            class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Aadhar Image</label>
+                        <input name="image" type="file"
+                            class="w-full bg-black/20 border border-white/10 rounded-xl px-2 py-2.5 text-white focus:outline-none focus:border-brand text-sm file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand/20 file:text-brand hover:file:bg-brand/30 transition-colors"
+                            required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Full Address with Pincode</label>
+                    <textarea name="address" placeholder="123 Street Name, City, Pincode" rows="2"
+                        class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors resize-none"
+                        required></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">District</label>
+                        <select id="district" name="district"
+                            class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors appearance-none">
+                            <option value="alappuzha" class="text-black">Alappuzha</option>
+                            <option value="ernakulam" class="text-black">Ernakulam</option>
+                            <option value="idukki" class="text-black">Idukki</option>
+                            <option value="kannur" class="text-black">Kannur</option>
+                            <option value="kasaragod" class="text-black">Kasaragod</option>
+                            <option value="kollam" class="text-black">Kollam</option>
+                            <option value="kottayam" class="text-black">Kottayam</option>
+                            <option value="kozhikode" class="text-black">Kozhikode</option>
+                            <option value="malappuram" class="text-black">Malappuram</option>
+                            <option value="palakkad" class="text-black">Palakkad</option>
+                            <option value="pathanamthitta" class="text-black">Pathanamthitta</option>
+                            <option value="thiruvananthapuram" class="text-black">Thiruvananthapuram</option>
+                            <option value="thrissur" class="text-black">Thrissur</option>
+                            <option value="wayanad" class="text-black">Wayanad</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">GPS Location</label>
+                        <button type="button" onclick="getUserLocation()"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-brand hover:bg-white/10 hover:text-white transition-colors flex justify-center items-center gap-2">
+                            <i class="material-icons text-sm">my_location</i> Detect
+                        </button>
+                        <input name="late" type="hidden" id="late">
+                        <input name="long" type="hidden" id="long">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                    <input name="password" type="password" placeholder="••••••••"
+                        class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                        required>
+                </div>
+            </div>
+
+            <div class="text-right mt-1">
+                <a href="javascript:void(0)" onclick="showLogin()"
+                    class="text-sm text-gray-400 hover:text-brand transition-colors">Already have an account? Sign
+                    In</a>
+            </div>
+
+            <button type="submit"
+                class="w-full py-4 mt-2 bg-brand hover:bg-brand-light text-brand-dark font-display font-bold rounded-xl hover-scale shadow-[0_0_15px_rgba(201,147,232,0.3)]">Create
+                Account</button>
+        </form>
+
+        <!-- Login Form (Visible) -->
+        <form action="/login" method="post" enctype="multipart/form-data" id="loginform" class="flex flex-col gap-6">
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-display font-bold text-white mb-2">Welcome Back</h1>
+                <p class="text-gray-400 text-sm">Sign in to continue to Task Horizon.</p>
+            </div>
+
+            {{#if errorlogin}}
+            <div class="p-3 bg-red-500/20 border border-red-500/50 rounded-xl text-red-200 text-sm text-center">
+                {{errorlogin}}
+            </div>
+            {{/if}}
+
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
+                    <input name="email" type="email" placeholder="john@example.com"
+                        class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                        required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                    <input name="password" type="password" placeholder="••••••••"
+                        class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
+                        required>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center mt-2">
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox"
+                        class="w-4 h-4 rounded border-gray-600 bg-black/20 text-brand focus:ring-brand focus:ring-offset-gray-900 border-white/20">
+                    <span class="text-sm text-gray-400">Remember me</span>
+                </label>
+                <a href="javascript:void(0)" onclick="showSignup()"
+                    class="text-sm text-brand hover:text-brand-light transition-colors">Create an account</a>
+            </div>
+
+            <button type="submit"
+                class="w-full py-4 mt-6 bg-brand hover:bg-brand-light text-brand-dark font-display font-bold rounded-xl hover-scale shadow-[0_0_15px_rgba(201,147,232,0.3)]">Sign
+                In</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function showLogin() {
+        $("#usersignupform").hide();
+        $("#loginform").fadeIn(400);
+    }
+    function showSignup() {
+        $("#loginform").hide();
+        $("#usersignupform").fadeIn(400);
+    }
+
+    function getUserLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((position) => {
+                document.getElementById("late").value = position.coords.latitude;
+                document.getElementById("long").value = position.coords.longitude;
+                alert("Location detected successfully!");
+            }, () => {
+                alert("Unable to fetch location.");
+            });
+        } else {
+            alert("Geolocation is not supported by this browser.");
+        }
+    }
+</script>

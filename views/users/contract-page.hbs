@@ -1,0 +1,402 @@
+<div class="relative min-h-[90vh] flex flex-col justify-start overflow-hidden animate-fade-in py-12 lg:py-24">
+    <!-- Abstract animated background element -->
+    <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+        <div class="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-brand-dark/50 blur-[120px]"></div>
+        <div class="absolute bottom-[20%] right-[0%] w-[60%] h-[60%] rounded-full bg-brand/20 blur-[100px] animate-pulse"
+            style="animation-duration: 8s;"></div>
+    </div>
+
+    <div class="container mx-auto px-4 lg:px-8 relative z-10 w-full max-w-[1400px]">
+
+        {{#if reqexist}}
+        <!-- Notification States -->
+        <div class="flex flex-col items-center justify-center min-h-[60vh] delay-100 animate-fade-in text-center px-4">
+            {{#if isfull}}
+            <div
+                class="glass-card p-12 rounded-3xl border border-green-500/30 bg-green-500/10 shadow-[0_0_50px_rgba(34,197,94,0.15)] max-w-2xl w-full relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-green-500/20 to-transparent opacity-50 z-0"></div>
+                <div class="relative z-10">
+                    <span
+                        class="material-icons text-7xl text-green-400 mb-6 drop-shadow-xl animate-bounce">task_alt</span>
+                    <h1 class="text-3xl md:text-5xl font-display font-bold text-white mb-6">Recruitment Done</h1>
+                    <p class="text-gray-300 text-lg mb-10">Your recruitment process has been fully completed
+                        successfully.</p>
+                    <a href="/wrkinfo"
+                        class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-green-500 hover:bg-green-400 text-black font-bold uppercase tracking-wider transition-all shadow-lg hover:-translate-y-1">
+                        Go To Work Info <span class="material-icons text-xl">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+            {{else}}
+            {{#if accepted}}
+            <div
+                class="glass-card p-12 rounded-3xl border border-brand/30 bg-brand/10 shadow-[0_0_50px_rgba(201,147,232,0.15)] max-w-3xl w-full relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-brand/20 to-transparent opacity-50 z-0"></div>
+                <div class="relative z-10">
+                    <span class="material-icons text-7xl text-brand mb-6 drop-shadow-xl animate-pulse">how_to_reg</span>
+                    <h1 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">Contract Accepted</h1>
+                    <p class="text-gray-300 text-lg">Your Contract Request is accepted by admin and job recruitment is
+                        ongoing...</p>
+                </div>
+            </div>
+            {{else}}
+            <div
+                class="glass-card p-12 rounded-3xl border border-orange-500/30 bg-orange-500/10 shadow-[0_0_50px_rgba(249,115,22,0.15)] max-w-2xl w-full relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-transparent opacity-50 z-0"></div>
+                <div class="relative z-10">
+                    <span
+                        class="material-icons text-7xl text-orange-400 mb-6 drop-shadow-xl animate-pulse">hourglass_top</span>
+                    <h1 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">Request Pending</h1>
+                    <p class="text-gray-300 text-lg">You have already requested. Please wait patiently for our response.
+                    </p>
+                </div>
+            </div>
+            {{/if}}
+            {{/if}}
+        </div>
+
+        {{else}}
+        <!-- Request Form Layout -->
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+            <!-- Left Column: Form -->
+            <div class="order-2 lg:order-1 delay-100 animate-fade-in w-full max-w-2xl">
+                <div class="text-left mb-8">
+                    <h1 class="font-display font-bold text-4xl text-white mb-2">Request <span
+                            class="text-gradient">Contract</span></h1>
+                    <p class="text-gray-400">Fill in your shop details below to initiate a recruitment request.</p>
+                </div>
+
+                <div
+                    class="glass-card rounded-3xl p-8 md:p-10 border border-white/10 shadow-2xl bg-[#15181e]/80 backdrop-blur-md">
+                    <form action="/reqcontract?wktype=sm" method="post" enctype="multipart/form-data"
+                        id="usersignupform" class="space-y-6">
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Shop Name -->
+                            <div class="space-y-2">
+                                <label for="sname" class="text-sm font-medium text-gray-300 ml-1">Shop Name</label>
+                                <input name="sname" type="text" id="sname" placeholder="Enter shop name" required
+                                    class="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-sm">
+                            </div>
+
+                            <!-- Shop Licence -->
+                            <div class="space-y-2">
+                                <label for="lno" class="text-sm font-medium text-gray-300 ml-1">Licence Number</label>
+                                <input name="lno" type="number" id="lno" placeholder="e.g. 5600490" required
+                                    class="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="space-y-2">
+                            <label for="address" class="text-sm font-medium text-gray-300 ml-1">Shop Address with
+                                Pincode</label>
+                            <textarea name="address" id="address" placeholder="ABCD house, pathiyoorkala, P.O 6005XX"
+                                rows="3" required
+                                class="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-sm resize-none"></textarea>
+                        </div>
+
+                        <!-- District & Location -->
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2 space-y-2">
+                                <label for="district" class="text-sm font-medium text-gray-300 ml-1">District</label>
+                                <select id="district" name="district" required
+                                    class="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-sm cursor-pointer appearance-none">
+                                    <option value="alappuzha">Alappuzha</option>
+                                    <option value="ernakulam">Ernakulam</option>
+                                    <option value="idukki">Idukki</option>
+                                    <option value="kannur">Kannur</option>
+                                    <option value="kasaragod">Kasaragod</option>
+                                    <option value="kollam">Kollam</option>
+                                    <option value="kottayam">Kottayam</option>
+                                    <option value="kozhikode">Kozhikode</option>
+                                    <option value="malappuram">Malappuram</option>
+                                    <option value="palakkad">Palakkad</option>
+                                    <option value="pathanamthitta">Pathanamthitta</option>
+                                    <option value="thiruvananthapuram">Thiruvananthapuram</option>
+                                    <option value="thrissur">Thrissur</option>
+                                    <option value="wayanad">Wayanad</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2 flex flex-col justify-end">
+                                <!-- Hidden logic elements -->
+                                <input name="late" type="hidden" id="late">
+                                <input name="long" type="hidden" id="long">
+                                <button type="button" id="location" onclick="getUserLocation()"
+                                    class="w-full h-[46px] px-4 py-3 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30 hover:bg-blue-500/30 font-bold transition-all text-sm flex items-center justify-center gap-2">
+                                    <span class="material-icons text-[18px]">my_location</span> Get GPS
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Document Upload & AI Skills Area -->
+                        <div
+                            class="grid md:grid-cols-2 gap-6 p-5 rounded-2xl border border-brand/20 bg-brand/5 relative shadow-inner">
+                            <!-- File Upload -->
+                            <div class="space-y-2">
+                                <label for="jobdoc"
+                                    class="text-xs font-bold text-brand ml-1 uppercase tracking-wider">AI Skill
+                                    Extractor (PDF/TXT)</label>
+                                <div
+                                    class="w-full bg-[#1c1f26] border border-white/5 hover:border-white/10 rounded-xl px-2 py-1.5 transition-all flex items-center h-[50px]">
+                                    <input type="file" id="jobdoc" name="jobdoc" accept=".pdf,.txt"
+                                        class="w-full text-[10px] text-brand file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 transition-all cursor-pointer">
+                                </div>
+                                <button type="button" onclick="scanJobDoc()" id="scan-btn"
+                                    class="w-full mt-3 px-4 py-3 bg-gradient-to-r from-blue-500/20 to-brand/20 text-blue-400 hover:from-blue-500/30 hover:to-brand/30 border border-blue-500/30 rounded-xl font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+                                    <span class="material-icons text-[18px]">document_scanner</span> Auto-Fill Skills
+                                </button>
+                            </div>
+
+                            <!-- Skills Textarea -->
+                            <div class="space-y-2 relative">
+                                <label for="skills"
+                                    class="text-xs font-bold text-brand ml-1 uppercase tracking-wider">Required
+                                    Skills</label>
+                                <textarea name="skills" id="skills"
+                                    placeholder="Upload a document and scan to auto-fill..." rows="4"
+                                    class="w-full px-4 py-3 bg-black/40 border border-brand/20 rounded-xl text-brand-light placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-sm resize-none"></textarea>
+                                <!-- Loading overlay -->
+                                <div id="scan-loading"
+                                    class="hidden absolute inset-0 bg-black/60 rounded-xl backdrop-blur-md flex flex-col items-center justify-center z-10 bottom-0 top-6">
+                                    <span class="material-icons text-brand text-3xl animate-spin mb-2">refresh</span>
+                                    <span
+                                        class="text-[10px] text-brand font-bold uppercase tracking-widest animate-pulse">Scanning...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Employee Needed -->
+                            <div class="space-y-2">
+                                <label for="empno" class="text-sm font-medium text-gray-300 ml-1">Employees
+                                    Needed</label>
+                                <input name="empno" type="number" id="empno" placeholder="Count" required min="1"
+                                    class="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-sm">
+                            </div>
+
+                            <!-- Salary -->
+                            <div class="col-span-1 md:col-span-2">
+                                <label for="salary" class="text-sm font-medium text-gray-300 ml-1">Salary Per
+                                    Head</label>
+                                <div class="flex gap-2 mt-2">
+                                    <input name="salary" type="number" id="salary" placeholder="Amount (INR)" required
+                                        min="1"
+                                        class="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-sm">
+                                    <button type="button" onclick="getAISuggestion()" id="ai-btn"
+                                        class="px-5 bg-gradient-to-r from-brand/20 to-blue-500/20 text-brand hover:from-brand/30 hover:to-blue-500/30 border border-brand/30 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 font-bold text-[11px] uppercase tracking-wider whitespace-nowrap hidden sm:flex">
+                                        <span class="material-icons text-[18px]">auto_awesome</span> Get AI Insight
+                                    </button>
+                                </div>
+                                <button type="button" onclick="getAISuggestion()" id="ai-btn-mobile"
+                                    class="w-full mt-2 px-5 py-3 bg-gradient-to-r from-brand/20 to-blue-500/20 text-brand border border-brand/30 rounded-xl font-bold text-[11px] uppercase tracking-wider flex sm:hidden items-center justify-center gap-2">
+                                    <span class="material-icons text-[18px]">auto_awesome</span> Get AI Insight
+                                </button>
+                                <!-- AI Suggestion Box -->
+                                <div id="ai-suggestion-box"
+                                    class="hidden mt-4 p-4 md:p-5 rounded-2xl border border-brand/30 bg-[#1a1c23] shadow-inner relative animate-fade-in text-sm">
+                                    <div class="flex items-start gap-3">
+                                        <span
+                                            class="material-icons text-brand text-2xl animate-pulse drop-shadow-[0_0_10px_rgba(201,147,232,0.6)]">tips_and_updates</span>
+                                        <div>
+                                            <h4
+                                                class="text-brand font-bold mb-1.5 uppercase tracking-widest text-[10px]">
+                                                Job Pool AI Prediction</h4>
+                                            <p id="ai-suggestion-text"
+                                                class="text-gray-300 leading-relaxed text-[13px]"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Timings -->
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-300 ml-1">Working Hours</label>
+                                <div class="flex items-center gap-2">
+                                    <input name="stime" id="stime" type="time" required
+                                        class="w-full px-3 py-2 bg-black/40 border border-white/10 rounded-lg text-gray-300 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-xs">
+                                    <span class="text-gray-500 font-bold text-xs uppercase">To</span>
+                                    <input name="entim" id="entim" type="time" required
+                                        class="w-full px-3 py-2 bg-black/40 border border-white/10 rounded-lg text-gray-300 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-xs">
+                                </div>
+                            </div>
+
+                            <!-- Dates -->
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-300 ml-1">Contract Duration</label>
+                                <div class="flex items-center gap-2">
+                                    <input name="sdate" id="sdate" type="date" required
+                                        class="w-full px-3 py-2 bg-black/40 border border-white/10 rounded-lg text-gray-300 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-[11px] uppercase tracking-wide">
+                                    <span class="text-gray-500 font-bold text-xs uppercase">To</span>
+                                    <input name="edate" id="edate" type="date" required
+                                        class="w-full px-3 py-2 bg-black/40 border border-white/10 rounded-lg text-gray-300 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all text-[11px] uppercase tracking-wide">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-4 mt-6 bg-brand hover:bg-brand-light text-brand-dark font-bold rounded-xl transition-all hover-scale shadow-[0_0_20px_rgba(201,147,232,0.3)] tracking-wider">
+                            SUBMIT CONTRACT REQUEST
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Visuals -->
+            <div
+                class="order-1 lg:order-2 delay-300 animate-fade-in flex flex-col items-center justify-center pointer-events-none mb-8 lg:mb-0">
+                <img id="ct"
+                    class="w-full max-w-[500px] h-auto object-contain opacity-0 mb-8 drop-shadow-[0_0_20px_rgba(201,147,232,0.4)]"
+                    src="/images/task horizon.png" alt="Task Horizon">
+                <img id="ct-sub"
+                    class="w-full max-w-[350px] h-auto object-contain opacity-0 animate-[fadeIn_3.5s_ease-in-out_0.5s_forwards]"
+                    src="/images/task horizon [purple and black].png" alt="Icon">
+            </div>
+
+        </div>
+        {{/if}}
+
+    </div>
+</div>
+
+<script>
+    async function getAISuggestion() {
+        const salary = document.getElementById('salary').value;
+        const district = document.getElementById('district').value;
+        const empno = document.getElementById('empno').value;
+
+        if (!salary || !empno) {
+            alert('Please enter Salary and Employees Needed to get an AI suggestion!');
+            return;
+        }
+
+        const box = document.getElementById('ai-suggestion-box');
+        const textEl = document.getElementById('ai-suggestion-text');
+
+        box.classList.remove('hidden');
+        textEl.innerHTML = '<span class="animate-pulse text-gray-400">Analyzing job details and calculating local market rates...</span>';
+
+        const payload = {
+            sname: document.getElementById('sname').value,
+            district: district,
+            empno: empno,
+            salary: salary,
+            stime: document.getElementById('stime').value,
+            entim: document.getElementById('entim').value,
+            sdate: document.getElementById('sdate').value,
+            edate: document.getElementById('edate').value,
+        };
+
+        try {
+            const response = await fetch('/ai-suggest', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const data = await response.json();
+
+            if (data.success) {
+                textEl.innerHTML = data.suggestion;
+                textEl.classList.add('text-white');
+            } else {
+                textEl.innerHTML = 'AI could not process this right now. Try again later.';
+            }
+        } catch (e) {
+            console.error(e);
+            textEl.innerHTML = 'Network error fetching AI insights.';
+        }
+    }
+
+    async function scanJobDoc() {
+        const fileInput = document.getElementById('jobdoc');
+        if (!fileInput.files || fileInput.files.length === 0) {
+            alert('Please select a PDF or TXT document first!');
+            return;
+        }
+
+        const file = fileInput.files[0];
+        const formData = new FormData();
+        formData.append('document', file);
+
+        const loadingStr = document.getElementById('scan-loading');
+        const skillsArea = document.getElementById('skills');
+
+        loadingStr.classList.remove('hidden');
+        skillsArea.value = '';
+
+        try {
+            const response = await fetch('/ai-scan-doc', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) throw new Error('Network Error');
+            const data = await response.json();
+
+            if (data.success) {
+                skillsArea.value = data.skills;
+            } else {
+                alert('AI could not extract skills: ' + data.error);
+            }
+        } catch (e) {
+            console.error(e);
+            alert('Network error while analyzing document.');
+        } finally {
+            loadingStr.classList.add('hidden');
+        }
+    }
+
+    function getUserLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition);
+        } else {
+            alert("Geolocation is not supported by this browser.");
+        }
+    }
+
+    function showPosition(position) {
+        console.log("Location fetched tracking coordinates");
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        const lateEl = document.getElementById("late");
+        const longEl = document.getElementById("long");
+        const btnEl = document.getElementById("location");
+
+        if (lateEl) lateEl.value = "" + latitude;
+        if (longEl) longEl.value = "" + longitude;
+
+        // Visual feedback when location is fetched
+        if (btnEl) {
+            btnEl.classList.remove('bg-blue-500/20', 'text-blue-400', 'border-blue-500/30');
+            btnEl.classList.add('bg-green-500/20', 'text-green-400', 'border-green-500/30');
+            btnEl.innerHTML = '<span class="material-icons text-[18px]">check_circle</span> GPS Locked';
+        }
+    }
+</script>
+
+<style>
+    #ct {
+        animation: fadeIn 2.5s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

@@ -1,0 +1,112 @@
+<div class="relative min-h-[90vh] flex flex-col justify-center items-center overflow-hidden animate-fade-in py-20">
+    <!-- Abstract animated background elements -->
+    <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+        <div class="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] rounded-full bg-brand-dark/40 blur-[120px] animate-pulse"
+            style="animation-duration: 8s;"></div>
+        <div class="absolute top-[20%] right-[10%] w-[50%] h-[50%] rounded-full bg-blue-500/10 blur-[100px] animate-pulse"
+            style="animation-duration: 10s;"></div>
+        <div class="absolute bottom-[-10%] left-[20%] w-[40%] h-[40%] rounded-full bg-brand/20 blur-[100px] animate-pulse"
+            style="animation-duration: 12s;"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="container mx-auto px-6 lg:px-12 relative z-10 w-full max-w-[1200px] flex flex-col items-center">
+
+        <!-- Logo & Welcome Section -->
+        <div class="text-center mb-16 delay-100 animate-fade-in w-full">
+            <div class="mb-10 w-full flex justify-center">
+                <img id="logo"
+                    class="w-full max-w-[500px] h-auto object-contain drop-shadow-[0_0_15px_rgba(201,147,232,0.3)] animate-[fadeIn_2s_ease-out_forwards]"
+                    src="/images/task horizon.png" alt="Task Horizon Logo">
+            </div>
+
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6 tracking-tight">
+                Welcome to <span class="text-gradient">Subadmin Panel</span>
+            </h1>
+            <p class="text-xl text-gray-400 font-medium max-w-2xl mx-auto leading-relaxed">
+                Manage worker registrations, monitor active jobs, and handle contract requests securely from your
+                unified dashboard.
+            </p>
+        </div>
+
+        <!-- Quick Actions Dashboard Grid -->
+        <div class="grid md:grid-cols-3 gap-6 w-full delay-200 animate-fade-in">
+
+            <!-- Card 1: Active Works -->
+            <a href="/subadmin/active-works" class="group block">
+                <div
+                    class="glass-card rounded-3xl p-8 border border-white/5 shadow-2xl bg-[#15181e]/80 backdrop-blur-md h-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(201,147,232,0.15)] hover:border-brand/30 hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute -right-6 -top-6 w-24 h-24 bg-brand/10 rounded-full blur-xl group-hover:bg-brand/20 transition-all duration-500">
+                    </div>
+                    <div class="relative z-10">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand/20 to-brand-dark/50 flex items-center justify-center border border-white/10 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-icons text-brand text-2xl">work</span>
+                        </div>
+                        <h3
+                            class="text-2xl font-bold font-display text-white mb-3 group-hover:text-brand transition-colors">
+                            Active Works</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Monitor ongoing contracts and request payment
+                            processing for completed tasks.</p>
+                    </div>
+                    <div
+                        class="mt-8 flex items-center text-brand text-sm font-bold tracking-widest uppercase opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 transition-all duration-300">
+                        Manage <span class="material-icons text-sm ml-1">arrow_forward</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 2: Accept Workers -->
+            <a href="/subadmin/accept-workers" class="group block">
+                <div
+                    class="glass-card rounded-3xl p-8 border border-white/5 shadow-2xl bg-[#15181e]/80 backdrop-blur-md h-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] hover:border-blue-500/30 hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute -right-6 -top-6 w-24 h-24 bg-blue-500/10 rounded-full blur-xl group-hover:bg-blue-500/20 transition-all duration-500">
+                    </div>
+                    <div class="relative z-10">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-900/50 flex items-center justify-center border border-white/10 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-icons text-blue-400 text-2xl">how_to_reg</span>
+                        </div>
+                        <h3
+                            class="text-2xl font-bold font-display text-white mb-3 group-hover:text-blue-400 transition-colors">
+                            Worker Approval</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Review incoming worker registrations, verify
+                            skills, and approve them for platform access.</p>
+                    </div>
+                    <div
+                        class="mt-8 flex items-center text-blue-400 text-sm font-bold tracking-widest uppercase opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 transition-all duration-300">
+                        Review <span class="material-icons text-sm ml-1">arrow_forward</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 3: Contract Requests -->
+            <a href="/subadmin/user-contractreq" class="group block">
+                <div
+                    class="glass-card rounded-3xl p-8 border border-white/5 shadow-2xl bg-[#15181e]/80 backdrop-blur-md h-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(249,115,22,0.15)] hover:border-orange-500/30 hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute -right-6 -top-6 w-24 h-24 bg-orange-500/10 rounded-full blur-xl group-hover:bg-orange-500/20 transition-all duration-500">
+                    </div>
+                    <div class="relative z-10">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500/20 to-orange-900/50 flex items-center justify-center border border-white/10 mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-icons text-orange-400 text-2xl">assignment</span>
+                        </div>
+                        <h3
+                            class="text-2xl font-bold font-display text-white mb-3 group-hover:text-orange-400 transition-colors">
+                            Contract Requests</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">Review job posted by clients. Accept their
+                            requirements and proceed to recruit workers.</p>
+                    </div>
+                    <div
+                        class="mt-8 flex items-center text-orange-400 text-sm font-bold tracking-widest uppercase opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 transition-all duration-300">
+                        View Requests <span class="material-icons text-sm ml-1">arrow_forward</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</div>

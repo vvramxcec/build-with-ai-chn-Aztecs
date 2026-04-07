@@ -1,0 +1,102 @@
+<div class="relative min-h-[90vh] flex flex-col justify-start overflow-hidden animate-fade-in pt-24 pb-12">
+  <!-- Abstract animated background element -->
+  <div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+    <div class="absolute -top-[20%] -right-[10%] w-[60%] h-[60%] rounded-full bg-brand-dark/50 blur-[120px]"></div>
+    <div class="absolute top-[40%] -left-[10%] w-[50%] h-[50%] rounded-full bg-brand/20 blur-[100px] animate-pulse"
+      style="animation-duration: 9s;"></div>
+  </div>
+
+  <div class="container mx-auto px-6 lg:px-12 relative z-10 w-full max-w-[1400px]">
+    <!-- Header Text -->
+    <div class="text-center mb-12 delay-100 animate-fade-in">
+      <h1 class="font-display font-bold text-4xl md:text-5xl text-white mb-4">
+        Current <span class="text-gradient">Active Works</span>
+      </h1>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        Manage and monitor the ongoing contracts and requesting payment processing below.
+      </p>
+    </div>
+
+    <!-- Notification Area -->
+    <div class="max-w-2xl mx-auto text-center mb-8 h-10">
+      <p id="reqs" class="text-orange-400 font-medium text-lg uppercase tracking-wider animate-pulse transition-all">
+      </p>
+    </div>
+
+    <!-- Works Grid -->
+    <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8 delay-200 animate-fade-in">
+      {{#each wrk}}
+      <div
+        class="glass-card flex flex-col justify-between rounded-3xl p-8 relative overflow-hidden border border-white/5 hover-scale group transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(201,147,232,0.2)] bg-[#15181e]/80 backdrop-blur-md">
+        <div
+          class="absolute -right-12 -top-12 w-32 h-32 bg-brand/10 rounded-full blur-2xl group-hover:bg-brand/20 transition-all duration-500 z-0 pointer-events-none">
+        </div>
+
+        <div class="relative z-10 w-full mb-8">
+          <!-- Shop Name -->
+          <div class="flex items-start gap-4 mb-6 pb-6 border-b border-white/10">
+            <div
+              class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand/30 to-brand-dark flex items-center justify-center border border-brand/20 shadow-lg shrink-0">
+              <span class="material-icons text-brand text-2xl">storefront</span>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 uppercase tracking-widest font-bold mb-1">Contractor</p>
+              <h3 class="text-2xl font-bold font-display text-white group-hover:text-brand transition-colors">
+                {{this.sname}}</h3>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="material-icons text-gray-400 text-sm">person</span>
+              <p class="text-sm font-medium text-gray-200"><span class="text-gray-500">Owner:</span>
+                {{this.wkinfo.name}}</p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="material-icons text-gray-400 text-sm mt-0.5">location_on</span>
+              <p class="text-sm text-gray-400 leading-tight">{{this.address}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="relative z-10 w-full mt-auto flex flex-col sm:flex-row gap-3">
+          <a href="/subadmin/activewrkers?wkid={{this._id}}&userid={{this.wkinfo._id}}"
+            class="flex-1 text-center py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-white font-medium border border-white/10 transition-colors shadow-lg">
+            More Info
+          </a>
+
+          {{#if this.isreqpay}}
+          <button onclick="req()"
+            class="flex-1 text-center py-3 px-4 rounded-xl bg-orange-500/20 text-orange-400 border border-orange-500/30 text-sm font-bold uppercase tracking-wider hover:bg-orange-500/30 transition-colors shadow-lg">
+            Requested
+          </button>
+          {{else}}
+          <a href="/subadmin/reqpay?wkid={{this._id}}&userid={{this.wkinfo._id}}"
+            class="flex-1 text-center py-3 px-4 rounded-xl bg-brand hover:bg-brand-light text-brand-dark font-bold uppercase tracking-wider transition-all hover-scale shadow-[0_0_15px_rgba(201,147,232,0.3)]">
+            Req Payment
+          </a>
+          {{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+
+    {{#unless wrk.length}}
+    <div class="flex flex-col items-center justify-center py-20 delay-200 animate-fade-in">
+      <span class="material-icons text-6xl text-gray-600 mb-4 animate-pulse">work_off</span>
+      <h3 class="text-2xl font-display font-medium text-gray-400">No active works right now</h3>
+    </div>
+    {{/unless}}
+  </div>
+</div>
+
+<script>
+  function req() {
+    const notifyEl = document.getElementById('reqs');
+    if (notifyEl) {
+      notifyEl.innerHTML = "Already Requested. Wait For User Response...";
+    }
+  }
+</script>

@@ -1,0 +1,78 @@
+<div class="relative min-h-screen flex items-center justify-center overflow-hidden w-full">
+    <!-- Interactive Background -->
+    <div class="absolute inset-0 z-0 opacity-40">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand/20 rounded-full blur-[100px] animate-pulse"
+            style="animation-duration: 8s;"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[80px] animate-pulse"
+            style="animation-duration: 10s;"></div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="relative z-10 w-full max-w-md px-6 animate-fade-in py-20 mt-10">
+        <div
+            class="glass-card rounded-3xl p-10 border border-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] bg-[#15181e]/80 backdrop-blur-md">
+
+            <div class="text-center mb-8">
+                <div
+                    class="h-16 w-16 mx-auto mb-6 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center shadow-lg">
+                    <span class="material-icons text-brand text-3xl">admin_panel_settings</span>
+                </div>
+                <h1 class="text-3xl font-display font-bold text-white mb-2 tracking-wide">Subadmin Login</h1>
+                <p class="text-gray-400 text-sm">Access the management dashboard</p>
+            </div>
+
+            {{#if errorlogin}}
+            <div
+                class="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 flex items-center gap-3 animate-fade-in shadow-[0_0_15px_rgba(239,68,68,0.1)]">
+                <span class="material-icons text-xl">error_outline</span>
+                <p class="text-sm font-medium">{{errorlogin}}</p>
+            </div>
+            {{/if}}
+
+            <form action="/subadmin/login" method="post" enctype="application/x-www-form-urlencoded" id="login"
+                class="space-y-6">
+                <!-- Username/Email -->
+                <div class="space-y-2">
+                    <label for="exampleInputEmail1" class="text-sm font-medium text-gray-300 ml-1">Email address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <span class="material-icons text-gray-500 text-xl">mail</span>
+                        </div>
+                        <input name="name" type="text" id="exampleInputEmail1" placeholder="Enter subadmin email"
+                            required
+                            class="w-full pl-12 pr-4 py-3.5 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all font-medium text-sm shadow-inner group">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="space-y-2">
+                    <label for="exampleInputPassword1" class="text-sm font-medium text-gray-300 ml-1">Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <span class="material-icons text-gray-500 text-xl">lock</span>
+                        </div>
+                        <input name="password" type="password" id="exampleInputPassword1"
+                            placeholder="Enter your password" required
+                            class="w-full pl-12 pr-4 py-3.5 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/50 transition-all font-medium text-sm shadow-inner group">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit"
+                        class="w-full py-3.5 px-4 bg-brand hover:bg-brand-light text-brand-dark font-bold rounded-xl transition-all hover-scale shadow-[0_0_20px_rgba(201,147,232,0.3)] tracking-wide flex items-center justify-center gap-2">
+                        <span>Sign In</span>
+                        <span class="material-icons text-lg">arrow_forward</span>
+                    </button>
+                </div>
+            </form>
+
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="/"
+                class="text-sm text-gray-500 hover:text-white transition-colors inline-flex items-center gap-1"><span
+                    class="material-icons text-[14px]">arrow_back</span> Return to Main Site</a>
+        </div>
+    </div>
+</div>
